@@ -1,4 +1,4 @@
-    <!DOCTYPE html>
+<!DOCTYPE html>
     <html lang="en">
     <head>
         <meta charset="UTF-8">
@@ -35,6 +35,60 @@
             .skill-header h3 {
                 margin-bottom: 0 !important;
             }
+
+            /* 3. Experience card - full-width, resume-style single card */
+            .experience-card {
+                width: 100%;
+                padding: 40px;
+            }
+            .experience-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-bottom: 6px;
+            }
+            .experience-top h3 {
+                margin-bottom: 0;
+                font-size: 1.3rem;
+            }
+            .experience-dates {
+                font-size: 0.9rem;
+                opacity: 0.7;
+                white-space: nowrap;
+            }
+            .experience-org {
+                opacity: 0.75;
+                margin-bottom: 16px;
+            }
+            .experience-card .stack {
+                margin-bottom: 20px;
+            }
+            .experience-list {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding-left: 20px;
+            }
+            .experience-list li {
+                line-height: 1.6;
+            }
+
+            /* 4. In-progress items - visually distinct from completed skills/certs */
+            .in-progress-card {
+                border: 2px dashed rgba(0, 0, 0, 0.25) !important;
+                opacity: 0.82;
+            }
+            .in-progress-card .icon-box,
+            .in-progress-card .skill-header i {
+                opacity: 0.6;
+            }
+            .in-progress-tag {
+                background: transparent !important;
+                border: 1px dashed currentColor;
+                font-style: italic;
+            }
         </style>
     </head>
     <body>
@@ -46,7 +100,9 @@
                 <ul class="nav-links">
                     <li><a href="#home" class="nav-link">Home</a></li>
                     <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#experience" class="nav-link">Experience</a></li>
                     <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#education" class="nav-link">Education</a></li>
                     <li><a href="#projects" class="nav-link">Projects</a></li>
                     <li><a href="#certifications" class="nav-link">Certifications</a></li>
                     <li><a href="#contact" class="btn-nav">Contact</a></li>
@@ -65,15 +121,15 @@
             <section id="home" class="section hero">
                 <div class="container hero-container">
                     <div class="hero-text"> 
-                        <div class="badge">Engineering Student</div>
+                        <div class="badge">Full-Stack Developer</div>
                         
                         <h1 class="hacker-text" data-value="Pranav Vedula">Pranav Vedula</h1>
-                        <p class="tagline">Aspiring Computer Science Professional</p>
+                        <p class="tagline">CS Undergraduate · Full-Stack &amp; AI Application Developer</p>
                     </div>
 
                     <div class="hero-visual">
                         <div class="image-wrapper">
-                            <img src="https://github.com/Pranavv-07/Pranav_Vedula-Portfolio/blob/main/1760236478280.jpeg?raw=truek" alt="Pranav Vedula" class="hero-img" style="width:100%; height:100%; object-fit:cover;">
+                            <img src="https://media.licdn.com/dms/image/v2/D4E03AQFmFeX1RRty_A/profile-displayphoto-scale_100_100/B4EZnWRQ1mK0Ac-/0/1760236478280?e=1787788800&v=beta&t=m5TTc9Asqtd2jBBLxK-Grdu4UMIcBKSBsEOnIm8fmEA" alt="Pranav Vedula" class="hero-img" style="width:100%; height:100%; object-fit:cover;">
                         </div>
                         <div class="glow-bg"></div>
                     </div>
@@ -88,48 +144,58 @@
                     </div>
                     <div class="about-text-content">
                         <p>
-                        Aspiring <span class="highlight">Computer Science</span> professional and 
-                        <span class="highlight">second-year Engineering student</span> with global certifications in 
-                        <span class="highlight">Microsoft Excel</span> and 
-                        <span class="highlight">Microsoft Power Platform</span>.
-                        <br><br>
+Aspiring <span class="highlight">Computer Science Engineer</span> and 
+<span class="highlight">3rd-year CSE student</span> with hands-on experience in 
+<span class="highlight">Software Development</span>, 
+<span class="highlight">AI-powered Applications</span>, 
+<span class="highlight">Workflow Automation</span>, and 
+<span class="highlight">Database Systems</span>.
+<br><br>
 
-                        Strong skills on  
-                        <span class="highlight">C</span>, 
-                        <span class="highlight">C++</span>, 
-                        <span class="highlight">Java</span>, 
-                        <span class="highlight">Python</span>, and 
-                        <span class="highlight">Data Structures & Algorithms (DSA)</span>.
-                        <br><br>
+Strong technical expertise in <span class="highlight">C</span>, <span class="highlight">C++</span>, <span class="highlight">Java</span>, <span class="highlight">Python</span>, and <span class="highlight">SQL</span>, with solid foundations in <span class="highlight">Data Structures & Algorithms (DSA)</span>, <span class="highlight">Object-Oriented Programming (OOP)</span>, <span class="highlight">Complexity/Big-O Analysis</span>, and <span class="highlight">Agile & Scrum Methodologies</span>. <br><br>
 
-                        Proficient in 
-                        <span class="highlight">Oracle Database</span>, 
-                        <span class="highlight">Oracle SQL</span>, 
-                        <span class="highlight">MySQL</span>, and 
-                        <span class="highlight">PL/SQL</span>, with experience in 
-                        <span class="highlight">Agile Software Engineering</span> and 
-                        <span class="highlight">Object-Oriented Programming</span>.
-                        <br><br>
+Experienced in <span class="highlight">Full-Stack Development</span> using <span class="highlight">MERN Stack</span>
+(MongoDB, Express.js, React.js, Node.js),
+along with frontend technologies like <span class="highlight">HTML</span>, <span class="highlight">CSS</span>, and <span class="highlight">JavaScript</span>.
+Also proficient in <span class="highlight">Java Swing</span> for desktop application development, and <span class="highlight">JDBC</span> and <span class="highlight">RESTful API Design</span> for backend integration. <br><br>
 
-                        Experienced in 
-                        <span class="highlight">Web Development</span> and 
-                        <span class="highlight">MERN Stack</span> 
-                        (MongoDB, Express.js, React.js, Node.js), 
-                        <span class="highlight">Java Swing</span>, and frontend technologies 
-                        (<span class="highlight">HTML</span>, 
-                        <span class="highlight">CSS</span>, 
-                        <span class="highlight">JavaScript</span>).
-                        <br><br>
+Built and worked on <span class="highlight">AI-integrated applications</span> using <span class="highlight">Google Gemini API</span>, <span class="highlight">Streamlit</span>, and <span class="highlight">Microsoft Power Platform</span>, focusing on solving real-world problems through automation and intelligent systems. <br><br>
 
-                        Familiar with <span class="highlight">Microsoft Power BI</span> (Basics) for data visualization and analysis.
-                        Seeking opportunities to apply technical and analytical skills, learn from industry professionals,
-                        and contribute to impactful real-world solutions.
-                        </p>
+Proficient in <span class="highlight">Oracle Database</span>, <span class="highlight">MySQL</span>, and <span class="highlight">PL/SQL</span>, with working knowledge of <span class="highlight">Power BI</span> for data analysis and visualization, and <span class="highlight">Linux System Administration</span> with <span class="highlight">Red Hat Fundamentals</span>. <br><br>
+
+Currently pursuing <span class="highlight">Full Stack AI Development (Python)</span> training — covering <span class="highlight">FastAPI/Django</span>, <span class="highlight">OpenAI/Gemini/LangChain APIs</span>, <span class="highlight">Vector Databases & RAG Systems</span>, <span class="highlight">Docker</span>, and <span class="highlight">AWS/GCP deployment</span> — along with the <span class="highlight">MongoDB Administrator</span> and <span class="highlight">GitHub Foundations</span> certifications <br><br>
+
+Certified in <span class="highlight">Microsoft Excel</span>, <span class="highlight">Microsoft Power Platform Fundamentals</span>, <span class="highlight">Oracle Academy</span>, and <span class="highlight">Red Hat (RH124/RH134)</span>, passionate about building impactful <span class="highlight">AI solutions</span>, exploring emerging technologies, and continuously learning to grow as a software engineer.
+
+</p>
 
                         <div class="cta-group">
                             <a href="#projects" class="btn-primary">View My Work <i class="fas fa-arrow-right"></i></a>
-                            <a href="Pranav Vedula Resume ATS.pdf" class="btn-secondary"><i class="fas fa-download"></i> Resume</a>
+                            <a href="Pranav vedula Latest.pdf" class="btn-secondary"><i class="fas fa-download"></i> Resume</a>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experience Section -->
+            <section id="experience" class="section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Experience</h2>
+                    </div>
+
+                    <div class="skill-card experience-card">
+                        <div class="experience-top">
+                            <h3>Full Stack Development Intern</h3>
+                            <span class="experience-dates">May 2026 – Jun 2026</span>
+                        </div>
+                        <p class="experience-org">Technical Hub Pvt Ltd</p>
+                        <div class="stack"><span>React.js</span><span>Express.js</span><span>Node.js</span><span>MongoDB</span></div>
+                        <ul class="experience-list">
+                            <li>Completed a full-stack development internship building interactive user interfaces with React and RESTful backend services with Express.js and Node.js.</li>
+                            <li>Applied MongoDB for NoSQL data modeling and integrated front-end and back-end components within an end-to-end MERN stack workflow.</li>
+                            <li>Recognized by the organization for strong ownership, sincerity, and the ability to quickly learn and apply new tools and frameworks.</li>
+                        </ul>
                     </div>
                 </div>
             </section>
@@ -141,103 +207,233 @@
                     </div>
                     
                     <div class="skills-grid">
-                        <div class="skill-card">
-                            <div class="skill-header">
-                                <i class="fas fa-terminal"></i>
-                                <h3>Coding Languages</h3>
-                            </div>
-                            <p>C, C++, Java, Python, DSA</p>
-                        </div>
-                        <div class="skill-card">
-                            <div class="skill-header">
-                                <i class="fas fa-globe"></i>
-                                <h3>Web</h3>
-                            </div>
-                            <p>HTML, CSS, JavaScript, MERN Technologies</p>
-                        </div>
-                        <div class="skill-card">
-                            <div class="skill-header">
-                                <i class="fas fa-database"></i>
-                                <h3>DataBase</h3>
-                            </div>
-                            <p>Oracle SQL, PL/SQL, MySQL, MongoDB</p>
-                        </div>
-                        <div class="skill-card">
-                            <div class="skill-header">
-                                <i class="fab fa-linux"></i>
-                                <h3>Operating Systems</h3>
-                            </div>
-                            <p>Windows, Linux , OS , RedHat</p>
-                        </div>
-                        <div class="skill-card">
-                            <div class="skill-header">
-                                <i class="fas fa-chart-bar"></i>
-                                <h3>Tools</h3>
-                            </div>
-                            <p>Power BI, Excel, GitHub</p>
-                        </div>
+
+    <div class="skill-card">
+        <div class="skill-header">
+            <i class="fas fa-terminal"></i>
+            <h3>Programming</h3>
+        </div>
+        <p>C, C++, Java, Python, OOP, DSA, Big-O Analysis</p>
+    </div>
+
+    <div class="skill-card">
+        <div class="skill-header">
+            <i class="fas fa-globe"></i>
+            <h3>Web Development</h3>
+        </div>
+        <p>HTML, CSS, JavaScript, React.js, Node.js, Express.js, MongoDB (MERN Stack)</p>
+    </div>
+
+    <div class="skill-card">
+        <div class="skill-header">
+            <i class="fas fa-database"></i>
+            <h3>Database</h3>
+        </div>
+        <p>Oracle Database, Oracle SQL, PL/SQL, MySQL, JDBC, RESTful API Design</p>
+    </div>
+
+    <div class="skill-card">
+        <div class="skill-header">
+            <i class="fab fa-linux"></i>
+            <h3>Operating Systems</h3>
+        </div>
+        <p>Windows, Linux, Red Hat Fundamentals, Shell Basics</p>
+    </div>
+
+    <div class="skill-card">
+        <div class="skill-header">
+            <i class="fas fa-tools"></i>
+            <h3>Tools & Platforms</h3>
+        </div>
+        <p>Git/GitHub, Gemini API, Streamlit, Excel, Power BI, Power Automate</p>
+    </div>
+
+    <div class="skill-card">
+        <div class="skill-header">
+            <i class="fas fa-lightbulb"></i>
+            <h3>Strengths</h3>
+        </div>
+        <p>Quick Learner, Self-Motivated, Adaptability, Communication Skills, Agile & Scrum</p>
+    </div>
+
+    <div class="skill-card in-progress-card">
+        <div class="skill-header">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>Currently Learning</h3>
+        </div>
+        <p>Enrolled in Full Stack AI Dev (Python) — covering FastAPI/Django, OpenAI/Gemini/LangChain APIs, React + REST API Integration, Vector Databases & RAG, PostgreSQL + Redis + Docker, CI/CD & Cloud Deployment (AWS/GCP), System Design & LLM App Architecture. </p>
+    </div>
+
+</div>
+                </div>
+            </section>
+
+            <!-- Education Section -->
+            <section id="education" class="section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Education</h2>
                     </div>
+
+                    <div class="skills-grid">
+
+    <div class="skill-card">
+        <div class="skill-header">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>Aditya University</h3>
+        </div>
+        <p>B.Tech, Computer Science & Engineering — Surampalem, Andhra Pradesh<br>2024 – 2028 · CGPA 7.63/10 (in progress)</p>
+    </div>
+
+    <div class="skill-card">
+        <div class="skill-header">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>Aspire Junior College</h3>
+        </div>
+        <p>Intermediate, MPC, TG State Board (Aakash Institute) — Kukatpally, Hyderabad<br>2022 – 2024 · 64.5%</p>
+    </div>
+
+    <div class="skill-card">
+        <div class="skill-header">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>Meridian School Madhapur</h3>
+        </div>
+        <p>10th Grade, CBSE — Madhapur, Hyderabad<br>2012 – 2022 · 69.5%</p>
+    </div>
+
+</div>
                 </div>
             </section>
 
             <section id="projects" class="section bg-dim">
                 <div class="container">
                     <div class="section-header">
+
                         <h2>Academic Projects</h2>
                     </div>
 
-                    <div class="projects-grid">
-                        
-                        <div class="flip-card">
-                            <div class="flip-card-inner">
-                                <div class="flip-card-front">
-                                    <div class="icon-box"><i class="fas fa-qrcode"></i></div>
-                                    <h3>Attendance Scanner</h3>
-                                    <span class="tech-tag">Web Page</span>
-                                </div>
-                                <div class="flip-card-back">
-                                    <h3>Attendance Scanner</h3>
-                                    <p>Automated QR-based roll-call system. Scans ID cards and exports real-time logs to Excel.</p>
-                                    <!-- FIXED: Added span around the CSS icon -->
-                                    <div class="stack"><span><i class="fab fa-html5"></i></span><span><i class="fab fa-js"></i></span><span><i class="fab fa-css3-alt"></i></span></div>
-                                    <a href="https://pranavv-07.github.io/attendance-scanner/" class="btn-link" target="_blank">View Code</a>
-                                </div>
-                            </div>
-                        </div>
+<div class="projects-grid">
 
-                        <div class="flip-card">
-                            <div class="flip-card-inner">
-                                <div class="flip-card-front">
-                                    <div class="icon-box"><i class="fas fa-hospital-user"></i></div>
-                                    <h3>Hospital Management System</h3>
-                                    <span class="tech-tag">C++ Console</span>
-                                </div>
-                                <div class="flip-card-back">
-                                    <h3>Hospital Management System</h3>
-                                    <p>Secure management system with Admin, Doctor, and Patient modules using OOPs & STL.</p>
-                                    <div class="stack"><span>C++</span><span>OOP</span></div>
-                                    <a href="https://github.com/Pranavv-07/Hospital_Management_System_Cpp" class="btn-link" target="_blank">View Code</a>
-                                </div>
-                            </div>
-                        </div>
+    <!-- Learn From AI PDF -->
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">
+                <div class="icon-box"><i class="fas fa-robot"></i></div>
+                <h3>Learn From AI PDF</h3>
+                <span class="tech-tag">May – Jun 2026</span>
+            </div>
+            <div class="flip-card-back">
+                <h3>Learn From AI PDF</h3>
+                <p>AI-powered Streamlit app that turns PDFs into summarized slides, narrated explanations, and auto-generated quizzes using the Gemini API, with an automated gTTS + MoviePy pipeline that syncs narration and visuals into instructional videos.</p>
+                <div class="stack"><span>Python</span><span>Gemini API</span><span>Streamlit</span><span>gTTS</span><span>MoviePy</span></div>
+                <a href="#" class="btn-link" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </div>
 
-                        <div class="flip-card">
-                            <div class="flip-card-inner">
-                                <div class="flip-card-front">
-                                    <div class="icon-box"><i class="fas fa-chart-line"></i></div>
-                                    <h3>Sales Dashboard</h3>
-                                    <span class="tech-tag">Analytics</span>
-                                </div>
-                                <div class="flip-card-back">
-                                    <h3>Sales Dashboard</h3>
-                                    <p>Interactive Power BI dashboard for analyzing sales trends and KPIs with dynamic filters.</p>
-                                    <div class="stack"><span>Power BI</span><span>DAX</span></div>
-                                    <a href="https://github.com/Pranavv-07/Sales-Dashboard-PowerBi-Excel" class="btn-link" target="_blank">View Analysis</a>
-                                </div>
-                            </div>
-                        </div>
+    <!-- FLAP -->
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">
+                <div class="icon-box"><i class="fas fa-user-check"></i></div>
+                <h3>FLAP</h3>
+                <span class="tech-tag">Jan – Mar 2026</span>
+            </div>
+            <div class="flip-card-back">
+                <h3>Faculty Leave Approval Platform</h3>
+                <p>Role-based (Admin, HOD, Faculty) web app automating leave management and multi-level approvals. RESTful APIs handle requests, tracking, and automated Loss-of-Pay calculations, with Power Automate + Outlook triggering approval notifications.</p>
+                <div class="stack"><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Power Automate</span></div>
+                <a href="#" class="btn-link" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </div>
 
-                    </div>
+    <!-- Exam Seating -->
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">
+                <div class="icon-box"><i class="fas fa-school"></i></div>
+                <h3>Exam Seating</h3>
+                <span class="tech-tag">Jan – Mar 2026</span>
+            </div>
+            <div class="flip-card-back">
+                <h3>Exam Seating System</h3>
+                <p>Column-wise, constraint-based seat allocation algorithm handling broken seats, section mixing, and invigilator assignment to replace a fully manual process. MySQL via JDBC persists student data and auto-generates hall tickets, seating charts, and attendance reports.</p>
+                <div class="stack"><span>Java</span><span>Java Swing</span><span>JDBC</span><span>MySQL</span></div>
+                <a href="#" class="btn-link" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Scanner -->
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">
+                <div class="icon-box"><i class="fas fa-qrcode"></i></div>
+                <h3>Attendance Scanner</h3>
+                <span class="tech-tag">Dec 2025</span>
+            </div>
+            <div class="flip-card-back">
+                <h3>QR-Based Attendance Scanner</h3>
+                <p>Browser-based QR attendance system for Aditya University that scans student codes and logs roll number, date, and time in real time, rendering data into a structured, exportable Excel table. Shipped end-to-end to a live production site.</p>
+                <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>html5-qrcode</span></div>
+                <a href="https://pranavv-07.github.io/attendance-scanner/" class="btn-link" target="_blank">Live</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hospital Management -->
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">
+                <div class="icon-box"><i class="fas fa-hospital-user"></i></div>
+                <h3>Hospital System</h3>
+                <span class="tech-tag">C++ Console</span>
+            </div>
+            <div class="flip-card-back">
+                <h3>Hospital System</h3>
+                <p>Role-based hospital management system using OOP and STL.</p>
+                <div class="stack"><span>C++</span><span>OOP</span></div>
+                <a href="https://github.com/Pranavv-07/Hospital_Management_System_Cpp" class="btn-link" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sales Dashboard -->
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">
+                <div class="icon-box"><i class="fas fa-chart-line"></i></div>
+                <h3>Sales Dashboard</h3>
+                <span class="tech-tag">Dec 2024</span>
+            </div>
+            <div class="flip-card-back">
+                <h3>Sales Performance Dashboard</h3>
+                <p>Interactive Power BI dashboard with DAX measures, dynamic slicers, and Power Query for real-time sales-trend and revenue analysis.</p>
+                <div class="stack"><span>Power BI</span><span>DAX</span><span>Power Query</span></div>
+                <a href="https://github.com/Pranavv-07/Sales-Dashboard-PowerBi-Excel" class="btn-link" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </div>
+    <!-- AutoSplit -->
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">
+                <div class="icon-box"><i class="fas fa-bolt"></i></div>
+                <h3>AutoSplit</h3>
+                <span class="tech-tag">Deployed App</span>
+            </div>
+            <div class="flip-card-back">
+                <h3>AutoSplit</h3>
+                <p>Deployed Streamlit app that automatically splits multi-student PDFs (mark sheets, notices) into individual files and lets faculty send personalized documents to each student based on the students under their proctoring.</p>
+                <div class="stack"><span>Python</span><span>Streamlit</span></div>
+                <a href="https://autosplit.streamlit.app/" class="btn-link" target="_blank">Live App</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
                 </div>
             </section>
 
@@ -315,6 +511,56 @@
                                 </div>
                             </div>
                         </div>
+
+                        <!-- Oracle Academy -->
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <div class="icon-box"><i class="fas fa-database"></i></div>
+                                    <h3>Oracle Academy</h3>
+                                    <span class="tech-tag">DB Foundations & Java</span>
+                                </div>
+                                <div class="flip-card-back">
+                                    <h3>Oracle Academy</h3>
+                                    <p>Certification in Database Foundations and Java.</p>
+                                    <div class="stack"><span>Database</span><span>Java</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cisco NetAcad -->
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <div class="icon-box"><i class="fas fa-microchip"></i></div>
+                                    <h3>Cisco NetAcad</h3>
+                                    <span class="tech-tag">C Essentials</span>
+                                </div>
+                                <div class="flip-card-back">
+                                    <h3>Cisco Networking Academy</h3>
+                                    <p>Certification in C Essentials.</p>
+                                    <div class="stack"><span>C</span><span>Programming</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Red Hat -->
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <div class="icon-box"><i class="fab fa-redhat"></i></div>
+                                    <h3>Red Hat</h3>
+                                    <span class="tech-tag">RH124 / RH134</span>
+                                </div>
+                                <div class="flip-card-back">
+                                    <h3>Red Hat System Administration</h3>
+                                    <p>Certification in Red Hat System Administration I & II.</p>
+                                    <div class="stack"><span>Linux</span><span>Sysadmin</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    
                     </div>
                 </div>
             </section>
@@ -365,4 +611,4 @@
         <!-- Link to external JS -->
         <script src="script.js"></script>
     </body>
-    </html> 
+    </html>
