@@ -1,614 +1,247 @@
-<!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Pranav Vedula | Student</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">   
-        <!-- Using a stable version of FontAwesome -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
-        <!-- Link to external CSS -->
-        <link rel="stylesheet" href="style.css">
-        
-        <style>
-            /* Custom overrides for specific user requests */
-            
-            /* 1. Make Certifications one line (4 columns) on desktop */
-            @media (min-width: 1024px) {
-                .cert-row {
-                    grid-template-columns: repeat(4, 1fr) !important;
-                }
-            }
-
-            /* 2. Align Icon and Text side-by-side for Skills */
-            .skill-header {
-                display: flex;
-                align-items: center;
-                gap: 15px;
-                margin-bottom: 20px;
-            }
-            /* Remove default margins so they align perfectly */
-            .skill-header i {
-                margin-bottom: 0 !important;
-            }
-            .skill-header h3 {
-                margin-bottom: 0 !important;
-            }
-
-            /* 3. Experience card - full-width, resume-style single card */
-            .experience-card {
-                width: 100%;
-                padding: 40px;
-            }
-            .experience-top {
-                display: flex;
-                justify-content: space-between;
-                align-items: flex-start;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin-bottom: 6px;
-            }
-            .experience-top h3 {
-                margin-bottom: 0;
-                font-size: 1.3rem;
-            }
-            .experience-dates {
-                font-size: 0.9rem;
-                opacity: 0.7;
-                white-space: nowrap;
-            }
-            .experience-org {
-                opacity: 0.75;
-                margin-bottom: 16px;
-            }
-            .experience-card .stack {
-                margin-bottom: 20px;
-            }
-            .experience-list {
-                display: flex;
-                flex-direction: column;
-                gap: 10px;
-                padding-left: 20px;
-            }
-            .experience-list li {
-                line-height: 1.6;
-            }
-
-            /* 4. In-progress items - visually distinct from completed skills/certs */
-            .in-progress-card {
-                border: 2px dashed rgba(0, 0, 0, 0.25) !important;
-                opacity: 0.82;
-            }
-            .in-progress-card .icon-box,
-            .in-progress-card .skill-header i {
-                opacity: 0.6;
-            }
-            .in-progress-tag {
-                background: transparent !important;
-                border: 1px dashed currentColor;
-                font-style: italic;
-            }
-        </style>
-    </head>
-    <body>
-
-        <nav class="navbar">
-            <div class="container nav-container">
-                <a href="#home" class="logo">PV<span class="dot">.</span></a>
-                
-                <ul class="nav-links">
-                    <li><a href="#home" class="nav-link">Home</a></li>
-                    <li><a href="#about" class="nav-link">About</a></li>
-                    <li><a href="#experience" class="nav-link">Experience</a></li>
-                    <li><a href="#skills" class="nav-link">Skills</a></li>
-                    <li><a href="#education" class="nav-link">Education</a></li>
-                    <li><a href="#projects" class="nav-link">Projects</a></li>
-                    <li><a href="#certifications" class="nav-link">Certifications</a></li>
-                    <li><a href="#contact" class="btn-nav">Contact</a></li>
-                </ul>
-
-                <div class="hamburger">
-                    <div class="bar"></div>
-                    <div class="bar"></div>
-                    <div class="bar"></div>
-                </div>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080F0D">
+  <title>Pranav Vedula | Full-stack development &amp; applied AI</title>
+  <meta name="description" content="Explore PrintPilot AI, Learn From AI PDF and FLAP by Pranav Vedula, a computer science student at Aditya University focused on full-stack development and applied AI.">
+  <link rel="icon" href="assets/pv.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container mast">
+      <a class="logo" href="#home" aria-label="Pranav Vedula, home">PV<span>.</span></a>
+      <button id="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Navigation menu"><span></span><span></span></button>
+      <nav id="navigation" aria-label="Main"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a></nav>
+      <a class="contact-btn" href="#contact">Get in touch <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" id="home" aria-labelledby="name">
+      <div class="container hero-inner">
+        <div class="intro">
+          <p class="availability"><span></span>Open to internships</p>
+          <h1 id="name" aria-label="Pranav Vedula"><span class="name-text" aria-hidden="true">Pranav Vedula</span><span class="period" aria-hidden="true">.</span></h1>
+          <p class="role">Full-stack development &amp; applied AI</p>
+          <p class="pitch">I build tools that turn spoken orders into quotes and PDFs into narrated lessons. I study computer science at Aditya University, class of 2028.</p>
+          <div class="actions">
+            <a href="#projects" class="button primary">View projects <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+            <a href="Pranav_Vedula_AI_Resume.pdf" download class="button secondary"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Résumé</a>
+          </div>
+          <div class="profiles">
+            <a href="https://github.com/Pranavv-07" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.35 11.35 0 0 0-3.59 22.12c.57.1.78-.25.78-.55v-2.13c-3.16.69-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.71.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.95.1-.74.4-1.24.72-1.52-2.52-.29-5.18-1.26-5.18-5.62 0-1.24.45-2.26 1.17-3.06-.12-.29-.5-1.44.11-3.02 0 0 .96-.31 3.12 1.17a10.83 10.83 0 0 1 5.68 0c2.16-1.48 3.11-1.17 3.11-1.17.62 1.58.24 2.73.12 3.02.73.8 1.17 1.82 1.17 3.06 0 4.37-2.66 5.32-5.2 5.61.41.35.77 1.05.77 2.11v3.11c0 .31.2.66.79.55A11.35 11.35 0 0 0 12 .9Z"/></svg></a><a href="https://www.linkedin.com/in/pranavvedula/" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9.5h3ZM6.5 8.2a1.75 1.75 0 1 1 .01-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-5.1c0-1.4-.5-2.1-1.6-2.1-1.25 0-1.9.85-1.9 2.45V19h-3V9.5h2.88v1.3a3.3 3.3 0 0 1 3-1.58c2.46 0 3.62 1.5 3.62 4.2Z"/></svg></a><a href="mailto:vedulapranav@gmail.com" aria-label="Email Pranav" title="Email Pranav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a>
+            <span class="location"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg> Hyderabad, India</span>
+          </div>
+        </div>
+        <div class="portrait">
+          <div class="disc"></div>
+          <img class="orbit" src="assets/orbit.svg" width="500" height="500" alt="">
+          <div class="photo"><img src="PV.png" width="1254" height="1254" fetchpriority="high" alt="Pranav Vedula in a navy suit"></div>
+        </div>
+      </div>
+    </section>
+    <section id="projects" class="band contrast" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="work-title">Selected projects<span>.</span></h2>
+          <a class="text-link" href="https://github.com/Pranavv-07?tab=repositories">All repositories<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+        <div class="projects-grid">
+        <article class="project" id="project-print">
+          <img class="project-art" src="assets/print.svg" width="400" height="202" alt="">
+          <div class="project-body">
+            <h3>PrintPilot AI</h3>
+            <p>A print shop owner can dictate a repeat order, check the price and stock, then review the quote before confirming.</p>
+            <ul class="tags" aria-label="Technologies"><li>Python</li><li>Groq</li><li>Pydantic</li><li>SQLite</li></ul>
+            <div class="project-actions">
+              <button class="inspect" type="button" data-details="print" aria-haspopup="dialog" aria-label="Explore PrintPilot AI">Explore project <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+              <a href="https://github.com/Pranavv-07/Pilot-AI-Operations-Workflow-Automation-Agent" aria-label="PrintPilot AI on GitHub" title="PrintPilot AI on GitHub"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.35 11.35 0 0 0-3.59 22.12c.57.1.78-.25.78-.55v-2.13c-3.16.69-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.71.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.95.1-.74.4-1.24.72-1.52-2.52-.29-5.18-1.26-5.18-5.62 0-1.24.45-2.26 1.17-3.06-.12-.29-.5-1.44.11-3.02 0 0 .96-.31 3.12 1.17a10.83 10.83 0 0 1 5.68 0c2.16-1.48 3.11-1.17 3.11-1.17.62 1.58.24 2.73.12 3.02.73.8 1.17 1.82 1.17 3.06 0 4.37-2.66 5.32-5.2 5.61.41.35.77 1.05.77 2.11v3.11c0 .31.2.66.79.55A11.35 11.35 0 0 0 12 .9Z"/></svg></a>
             </div>
-        </nav>
-
-        <main>
-            
-            <section id="home" class="section hero">
-                <div class="container hero-container">
-                    <div class="hero-text"> 
-                        <div class="badge">Full-Stack Developer</div>
-                        
-                        <h1 class="hacker-text" data-value="Pranav Vedula">Pranav Vedula</h1>
-                        <p class="tagline">CS Undergraduate · Full-Stack &amp; AI Application Developer</p>
-                    </div>
-
-                    <div class="hero-visual">
-                        <div class="image-wrapper">
-                            <img src="https://info.aec.edu.in/aus/StudentPhotos_Original/24b11cs355.jpg?ver=210926034715" alt="Pranav Vedula" class="hero-img" style="width:100%; height:100%; object-fit:cover;">
-                        </div>
-                        <div class="glow-bg"></div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- About Section -->
-            <section id="about" class="section">
-                <div class="container">
-                    <div class="section-header">
-                        <h2>About Me</h2>
-                    </div>
-                    <div class="about-text-content">
-                        <p>
-Aspiring <span class="highlight">Computer Science Engineer</span> and 
-<span class="highlight">3rd-year CSE student</span> with hands-on experience in 
-<span class="highlight">Software Development</span>, 
-<span class="highlight">AI-powered Applications</span>, 
-<span class="highlight">Workflow Automation</span>, and 
-<span class="highlight">Database Systems</span>.
-<br><br>
-
-Strong technical expertise in <span class="highlight">C</span>, <span class="highlight">C++</span>, <span class="highlight">Java</span>, <span class="highlight">Python</span>, and <span class="highlight">SQL</span>, with solid foundations in <span class="highlight">Data Structures & Algorithms (DSA)</span>, <span class="highlight">Object-Oriented Programming (OOP)</span>, <span class="highlight">Complexity/Big-O Analysis</span>, and <span class="highlight">Agile & Scrum Methodologies</span>. <br><br>
-
-Experienced in <span class="highlight">Full-Stack Development</span> using <span class="highlight">MERN Stack</span>
-(MongoDB, Express.js, React.js, Node.js),
-along with frontend technologies like <span class="highlight">HTML</span>, <span class="highlight">CSS</span>, and <span class="highlight">JavaScript</span>.
-Also proficient in <span class="highlight">Java Swing</span> for desktop application development, and <span class="highlight">JDBC</span> and <span class="highlight">RESTful API Design</span> for backend integration. <br><br>
-
-Built and worked on <span class="highlight">AI-integrated applications</span> using <span class="highlight">Google Gemini API</span>, <span class="highlight">Streamlit</span>, and <span class="highlight">Microsoft Power Platform</span>, focusing on solving real-world problems through automation and intelligent systems. <br><br>
-
-Proficient in <span class="highlight">Oracle Database</span>, <span class="highlight">MySQL</span>, and <span class="highlight">PL/SQL</span>, with working knowledge of <span class="highlight">Power BI</span> for data analysis and visualization, and <span class="highlight">Linux System Administration</span> with <span class="highlight">Red Hat Fundamentals</span>. <br><br>
-
-Currently pursuing <span class="highlight">Full Stack AI Development (Python)</span> training — covering <span class="highlight">FastAPI/Django</span>, <span class="highlight">OpenAI/Gemini/LangChain APIs</span>, <span class="highlight">Vector Databases & RAG Systems</span>, <span class="highlight">Docker</span>, and <span class="highlight">AWS/GCP deployment</span> — along with the <span class="highlight">MongoDB Administrator</span> and <span class="highlight">GitHub Foundations</span> certifications <br><br>
-
-Certified in <span class="highlight">Microsoft Excel</span>, <span class="highlight">Microsoft Power Platform Fundamentals</span>, <span class="highlight">Oracle Academy</span>, and <span class="highlight">Red Hat (RH124/RH134)</span>, passionate about building impactful <span class="highlight">AI solutions</span>, exploring emerging technologies, and continuously learning to grow as a software engineer.
-
-</p>
-
-                        <div class="cta-group">
-                            <a href="#projects" class="btn-primary">View My Work <i class="fas fa-arrow-right"></i></a>
-                            <a href="Pranav vedula Latest.pdf" class="btn-secondary"><i class="fas fa-download"></i> Resume</a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Experience Section -->
-            <section id="experience" class="section">
-                <div class="container">
-                    <div class="section-header">
-                        <h2>Experience</h2>
-                    </div>
-
-                    <div class="skill-card experience-card">
-                        <div class="experience-top">
-                            <h3>Full Stack Development Intern</h3>
-                            <span class="experience-dates">May 2026 – Jun 2026</span>
-                        </div>
-                        <p class="experience-org">Technical Hub Pvt Ltd</p>
-                        <div class="stack"><span>React.js</span><span>Express.js</span><span>Node.js</span><span>MongoDB</span></div>
-                        <ul class="experience-list">
-                            <li>Completed a full-stack development internship building interactive user interfaces with React and RESTful backend services with Express.js and Node.js.</li>
-                            <li>Applied MongoDB for NoSQL data modeling and integrated front-end and back-end components within an end-to-end MERN stack workflow.</li>
-                            <li>Recognized by the organization for strong ownership, sincerity, and the ability to quickly learn and apply new tools and frameworks.</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <section id="skills" class="section">
-                <div class="container">
-                    <div class="section-header">
-                        <h2>Technical Skills</h2>
-                    </div>
-                    
-                    <div class="skills-grid">
-
-    <div class="skill-card">
-        <div class="skill-header">
-            <i class="fas fa-terminal"></i>
-            <h3>Programming</h3>
-        </div>
-        <p>C, C++, Java, Python, OOP, DSA, Big-O Analysis</p>
-    </div>
-
-    <div class="skill-card">
-        <div class="skill-header">
-            <i class="fas fa-globe"></i>
-            <h3>Web Development</h3>
-        </div>
-        <p>HTML, CSS, JavaScript, React.js, Node.js, Express.js, MongoDB (MERN Stack)</p>
-    </div>
-
-    <div class="skill-card">
-        <div class="skill-header">
-            <i class="fas fa-database"></i>
-            <h3>Database</h3>
-        </div>
-        <p>Oracle Database, Oracle SQL, PL/SQL, MySQL, JDBC, RESTful API Design</p>
-    </div>
-
-    <div class="skill-card">
-        <div class="skill-header">
-            <i class="fab fa-linux"></i>
-            <h3>Operating Systems</h3>
-        </div>
-        <p>Windows, Linux, Red Hat Fundamentals, Shell Basics</p>
-    </div>
-
-    <div class="skill-card">
-        <div class="skill-header">
-            <i class="fas fa-tools"></i>
-            <h3>Tools & Platforms</h3>
-        </div>
-        <p>Git/GitHub, Gemini API, Streamlit, Excel, Power BI, Power Automate</p>
-    </div>
-
-    <div class="skill-card">
-        <div class="skill-header">
-            <i class="fas fa-lightbulb"></i>
-            <h3>Strengths</h3>
-        </div>
-        <p>Quick Learner, Self-Motivated, Adaptability, Communication Skills, Agile & Scrum</p>
-    </div>
-
-    <div class="skill-card in-progress-card">
-        <div class="skill-header">
-            <i class="fas fa-graduation-cap"></i>
-            <h3>Currently Learning</h3>
-        </div>
-        <p>Enrolled in Full Stack AI Dev (Python) — covering FastAPI/Django, OpenAI/Gemini/LangChain APIs, React + REST API Integration, Vector Databases & RAG, PostgreSQL + Redis + Docker, CI/CD & Cloud Deployment (AWS/GCP), System Design & LLM App Architecture. </p>
-    </div>
-
-</div>
-                </div>
-            </section>
-
-            <!-- Education Section -->
-            <section id="education" class="section">
-                <div class="container">
-                    <div class="section-header">
-                        <h2>Education</h2>
-                    </div>
-
-                    <div class="skills-grid">
-
-    <div class="skill-card">
-        <div class="skill-header">
-            <i class="fas fa-graduation-cap"></i>
-            <h3>Aditya University</h3>
-        </div>
-        <p>B.Tech, Computer Science & Engineering — Surampalem, Andhra Pradesh<br>2024 – 2028 · CGPA 7.63/10 (in progress)</p>
-    </div>
-
-    <div class="skill-card">
-        <div class="skill-header">
-            <i class="fas fa-graduation-cap"></i>
-            <h3>Aspire Junior College</h3>
-        </div>
-        <p>Intermediate, MPC, TG State Board (Aakash Institute) — Kukatpally, Hyderabad<br>2022 – 2024 · 64.5%</p>
-    </div>
-
-    <div class="skill-card">
-        <div class="skill-header">
-            <i class="fas fa-graduation-cap"></i>
-            <h3>Meridian School Madhapur</h3>
-        </div>
-        <p>10th Grade, CBSE — Madhapur, Hyderabad<br>2012 – 2022 · 69.5%</p>
-    </div>
-
-</div>
-                </div>
-            </section>
-
-            <section id="projects" class="section bg-dim">
-                <div class="container">
-                    <div class="section-header">
-
-                        <h2>Academic Projects</h2>
-                    </div>
-
-<div class="projects-grid">
-
-    <!-- Learn From AI PDF -->
-    <div class="flip-card">
-        <div class="flip-card-inner">
-            <div class="flip-card-front">
-                <div class="icon-box"><i class="fas fa-robot"></i></div>
-                <h3>Learn From AI PDF</h3>
-                <span class="tech-tag">May – Jun 2026</span>
+          </div>
+          <div class="case" id="case-print">
+            <h4>What if a repeat order changes?</h4>
+            <p>The agent looks up the previous order, checks prices and stock, then saves a versioned draft. If the draft changes during review, the server rejects the outdated confirmation.</p>
+            <div class="case-links"><a class="text-link" href="https://github.com/Pranavv-07/Pilot-AI-Operations-Workflow-Automation-Agent/blob/fe401aa82c35d83679a7b817923b2acd01fec971/printpilot/orders.py#L395-L408">Order validation<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Pranavv-07/Pilot-AI-Operations-Workflow-Automation-Agent">Repository<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+          </div>
+        </article>
+        <article class="project" id="project-learn">
+          <img class="project-art" src="assets/learn.svg" width="400" height="202" alt="">
+          <div class="project-body">
+            <h3>Learn From AI PDF</h3>
+            <p>Upload a PDF to get a narrated video lesson, a short summary and a quiz based on the material.</p>
+            <ul class="tags" aria-label="Technologies"><li>Python</li><li>Gemini</li><li>Streamlit</li><li>MoviePy</li></ul>
+            <div class="project-actions">
+              <button class="inspect" type="button" data-details="learn" aria-haspopup="dialog" aria-label="Explore Learn From AI PDF">Explore project <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+              <a href="https://github.com/Pranavv-07/learnfrompdf-learn-AI" aria-label="Learn From AI PDF on GitHub" title="Learn From AI PDF on GitHub"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.35 11.35 0 0 0-3.59 22.12c.57.1.78-.25.78-.55v-2.13c-3.16.69-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.71.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.95.1-.74.4-1.24.72-1.52-2.52-.29-5.18-1.26-5.18-5.62 0-1.24.45-2.26 1.17-3.06-.12-.29-.5-1.44.11-3.02 0 0 .96-.31 3.12 1.17a10.83 10.83 0 0 1 5.68 0c2.16-1.48 3.11-1.17 3.11-1.17.62 1.58.24 2.73.12 3.02.73.8 1.17 1.82 1.17 3.06 0 4.37-2.66 5.32-5.2 5.61.41.35.77 1.05.77 2.11v3.11c0 .31.2.66.79.55A11.35 11.35 0 0 0 12 .9Z"/></svg></a>
             </div>
-            <div class="flip-card-back">
-                <h3>Learn From AI PDF</h3>
-                <p>AI-powered Streamlit app that turns PDFs into summarized slides, narrated explanations, and auto-generated quizzes using the Gemini API, with an automated gTTS + MoviePy pipeline that syncs narration and visuals into instructional videos.</p>
-                <div class="stack"><span>Python</span><span>Gemini API</span><span>Streamlit</span><span>gTTS</span><span>MoviePy</span></div>
-                <a href="#" class="btn-link" target="_blank">GitHub</a>
+          </div>
+          <div class="case" id="case-learn">
+            <h4>How do the slides keep up with the narration?</h4>
+            <p>I generate the voice track with gTTS first. MoviePy reads its duration and uses it to time the lesson and reveal each bullet, so a longer explanation gets more screen time.</p>
+            <div class="case-links"><a class="text-link" href="https://github.com/Pranavv-07/learnfrompdf-learn-AI/blob/6a5cdb5c654eea075f3896982aa7582e59a33255/app.py#L264-L309">Video timing<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Pranavv-07/learnfrompdf-learn-AI">Repository<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://learnfrompdfai.streamlit.app/">Live app<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+          </div>
+        </article>
+        <article class="project" id="project-flap">
+          <img class="project-art" src="assets/flap.svg" width="400" height="202" alt="">
+          <div class="project-body">
+            <h3>FLAP</h3>
+            <p>I handled full-stack development for our Faculty Leave Approval Platform, covering requests, reviews and balances.</p>
+            <ul class="tags" aria-label="Technologies"><li>Node.js</li><li>Express</li><li>MongoDB</li></ul>
+            <div class="project-actions">
+              <button class="inspect" type="button" data-details="flap" aria-haspopup="dialog" aria-label="Explore FLAP">Explore project <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+              <a href="https://github.com/Pranavv-07/Factuly-Leave-Management-System-Team-" aria-label="FLAP on GitHub" title="FLAP on GitHub"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.35 11.35 0 0 0-3.59 22.12c.57.1.78-.25.78-.55v-2.13c-3.16.69-3.83-1.34-3.83-1.34-.51-1.3-1.26-1.65-1.26-1.65-1.03-.71.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.95.1-.74.4-1.24.72-1.52-2.52-.29-5.18-1.26-5.18-5.62 0-1.24.45-2.26 1.17-3.06-.12-.29-.5-1.44.11-3.02 0 0 .96-.31 3.12 1.17a10.83 10.83 0 0 1 5.68 0c2.16-1.48 3.11-1.17 3.11-1.17.62 1.58.24 2.73.12 3.02.73.8 1.17 1.82 1.17 3.06 0 4.37-2.66 5.32-5.2 5.61.41.35.77 1.05.77 2.11v3.11c0 .31.2.66.79.55A11.35 11.35 0 0 0 12 .9Z"/></svg></a>
             </div>
+          </div>
+          <div class="case" id="case-flap">
+            <h4>How does a half-day affect the leave balance?</h4>
+            <p>The API counts a half-day as 0.5, then checks casual leave used in the same half of the year. Rejected requests don’t count. Only the portion above the remaining allowance counts as loss of pay.</p>
+            <div class="case-links"><a class="text-link" href="https://github.com/Pranavv-07/Factuly-Leave-Management-System-Team-/blob/c5525a44324fc21111bcf510880800926556848f/app.js#L184-L223">Leave calculation<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Pranavv-07/Factuly-Leave-Management-System-Team-">Repository<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+          </div>
+        </article>
         </div>
-    </div>
-
-    <!-- FLAP -->
-    <div class="flip-card">
-        <div class="flip-card-inner">
-            <div class="flip-card-front">
-                <div class="icon-box"><i class="fas fa-user-check"></i></div>
-                <h3>FLAP</h3>
-                <span class="tech-tag">Jan – Mar 2026</span>
+        <div class="archive" id="more-projects">
+          <h3>More projects</h3>
+          <details class="archive-row">
+            <summary>NLP to SQL<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></summary>
+            <div class="archive-detail">
+              <p>Ask a question about restaurant sales in plain English. See the results and follow each step that produced the SQL. The database covers one restaurant, so a set of rules can map familiar terms to known tables and columns. The app accepts only SELECT queries and uses SQLite EXPLAIN to catch syntax errors before running them.</p>
+              <span>Python · Flask · NLTK · SQLite</span>
+              <div class="source-links"><a class="text-link" href="https://github.com/Pranavv-07/NLP-to-SQL-generator/blob/d80cc26c7437a0e2c716b129b7ad8aebcd3055bd/nlp/validator.py#L30-L97">SQL validator<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a class="text-link" href="https://github.com/Pranavv-07/NLP-to-SQL-generator">GitHub<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
             </div>
-            <div class="flip-card-back">
-                <h3>Faculty Leave Approval Platform</h3>
-                <p>Role-based (Admin, HOD, Faculty) web app automating leave management and multi-level approvals. RESTful APIs handle requests, tracking, and automated Loss-of-Pay calculations, with Power Automate + Outlook triggering approval notifications.</p>
-                <div class="stack"><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Power Automate</span></div>
-                <a href="#" class="btn-link" target="_blank">GitHub</a>
+          </details>
+          <details class="archive-row">
+            <summary>TypeTest<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></summary>
+            <div class="archive-detail">
+              <p>Students practise typing and race together. Trainers can schedule tests and review speed and accuracy. Each race has an ID. The server drops progress from older races and ignores duplicate or out-of-order sequence numbers. Once a player finishes, late updates cannot change the result.</p>
+              <span>React · TypeScript · WebSockets</span>
+              <div class="source-links"><a class="text-link" href="https://github.com/Pranavv-07/TYPETEST/blob/62d4af8e0d67222956be02033f31c103c6735668/server/multiplayerServer.ts#L788-L804">Multiplayer server<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a class="text-link" href="https://github.com/Pranavv-07/TYPETEST">GitHub<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a class="text-link" href="https://typetest-gules.vercel.app/">Live app<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
             </div>
+          </details>
+          <details class="archive-row">
+            <summary>SmartScan<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></summary>
+            <div class="archive-detail">
+              <p>I worked on full-stack development for this team project. The prototype marks a student present only after recognition in at least two separate captures.</p>
+              <span>Python · OpenCV · InsightFace</span>
+              <div class="source-links"><a class="text-link" href="https://github.com/Pranavv-07/Smart-Scan-PS-119">GitHub<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+            </div>
+          </details>
+          <details class="archive-row">
+            <summary>ML Cornerstone<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></summary>
+            <div class="archive-detail">
+              <p>A model evaluation tool that compares classification and regression models using cross-validation and held-out test data.</p>
+              <span>FastAPI · scikit-learn · React</span>
+              <div class="source-links"><a class="text-link" href="https://github.com/Pranavv-07/ML-CORNERSTONE-PROJECT">GitHub<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+            </div>
+          </details>
+          <details class="archive-row">
+            <summary>Exam Seating System<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></summary>
+            <div class="archive-detail">
+              <p>A desktop planner that assigns seats around broken benches, mixes sections and generates attendance sheets and hall tickets.</p>
+              <span>Java Swing · JDBC · MySQL</span>
+              <div class="source-links"><a class="text-link" href="https://github.com/Pranavv-07/Java-Exam-Management-System-CornerStone-Project">GitHub<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+            </div>
+          </details>
+          <details class="archive-row">
+            <summary>QR Attendance Scanner<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></summary>
+            <div class="archive-detail">
+              <p>Scans student QR codes in the browser, records roll numbers and timestamps, and exports the register to Excel.</p>
+              <span>JavaScript · html5-qrcode</span>
+              <div class="source-links"><a class="text-link" href="https://github.com/Pranavv-07/attendance-scanner">GitHub<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a class="text-link" href="https://pranavv-07.github.io/attendance-scanner/">Live app<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+            </div>
+          </details>
+          <details class="archive-row">
+            <summary>AutoSplit<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></summary>
+            <div class="archive-detail">
+              <p>Splits multi-student PDFs into individual files by roll number so faculty can share the right pages with each student.</p>
+              <span>Python · Streamlit</span>
+              <div class="source-links"><a class="text-link" href="https://autosplit.streamlit.app/">Live app<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+            </div>
+          </details>
+          <details class="archive-row">
+            <summary>Hospital Management System<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></summary>
+            <div class="archive-detail">
+              <p>A console application with separate workflows for hospital staff and patients.</p>
+              <span>C++ · OOP · STL</span>
+              <div class="source-links"><a class="text-link" href="https://github.com/Pranavv-07/Hospital_Management_System_Cpp">GitHub<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+            </div>
+          </details>
+          <details class="archive-row">
+            <summary>Sales Performance Dashboard<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></summary>
+            <div class="archive-detail">
+              <p>A sales dashboard with interactive filters for exploring revenue and sales trends.</p>
+              <span>Power BI · Power Query · DAX</span>
+              <div class="source-links"><a class="text-link" href="https://github.com/Pranavv-07/Sales-Dashboard-PowerBi-Excel">Demo on GitHub<svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+            </div>
+          </details>
         </div>
-    </div>
-
-    <!-- Exam Seating -->
-    <div class="flip-card">
-        <div class="flip-card-inner">
-            <div class="flip-card-front">
-                <div class="icon-box"><i class="fas fa-school"></i></div>
-                <h3>Exam Seating</h3>
-                <span class="tech-tag">Jan – Mar 2026</span>
-            </div>
-            <div class="flip-card-back">
-                <h3>Exam Seating System</h3>
-                <p>Column-wise, constraint-based seat allocation algorithm handling broken seats, section mixing, and invigilator assignment to replace a fully manual process. MySQL via JDBC persists student data and auto-generates hall tickets, seating charts, and attendance reports.</p>
-                <div class="stack"><span>Java</span><span>Java Swing</span><span>JDBC</span><span>MySQL</span></div>
-                <a href="#" class="btn-link" target="_blank">GitHub</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Attendance Scanner -->
-    <div class="flip-card">
-        <div class="flip-card-inner">
-            <div class="flip-card-front">
-                <div class="icon-box"><i class="fas fa-qrcode"></i></div>
-                <h3>Attendance Scanner</h3>
-                <span class="tech-tag">Dec 2025</span>
-            </div>
-            <div class="flip-card-back">
-                <h3>QR-Based Attendance Scanner</h3>
-                <p>Browser-based QR attendance system for Aditya University that scans student codes and logs roll number, date, and time in real time, rendering data into a structured, exportable Excel table. Shipped end-to-end to a live production site.</p>
-                <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>html5-qrcode</span></div>
-                <a href="https://pranavv-07.github.io/attendance-scanner/" class="btn-link" target="_blank">Live</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Hospital Management -->
-    <div class="flip-card">
-        <div class="flip-card-inner">
-            <div class="flip-card-front">
-                <div class="icon-box"><i class="fas fa-hospital-user"></i></div>
-                <h3>Hospital System</h3>
-                <span class="tech-tag">C++ Console</span>
-            </div>
-            <div class="flip-card-back">
-                <h3>Hospital System</h3>
-                <p>Role-based hospital management system using OOP and STL.</p>
-                <div class="stack"><span>C++</span><span>OOP</span></div>
-                <a href="https://github.com/Pranavv-07/Hospital_Management_System_Cpp" class="btn-link" target="_blank">GitHub</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Sales Dashboard -->
-    <div class="flip-card">
-        <div class="flip-card-inner">
-            <div class="flip-card-front">
-                <div class="icon-box"><i class="fas fa-chart-line"></i></div>
-                <h3>Sales Dashboard</h3>
-                <span class="tech-tag">Dec 2024</span>
-            </div>
-            <div class="flip-card-back">
-                <h3>Sales Performance Dashboard</h3>
-                <p>Interactive Power BI dashboard with DAX measures, dynamic slicers, and Power Query for real-time sales-trend and revenue analysis.</p>
-                <div class="stack"><span>Power BI</span><span>DAX</span><span>Power Query</span></div>
-                <a href="https://github.com/Pranavv-07/Sales-Dashboard-PowerBi-Excel" class="btn-link" target="_blank">GitHub</a>
-            </div>
-        </div>
-    </div>
-    <!-- AutoSplit -->
-    <div class="flip-card">
-        <div class="flip-card-inner">
-            <div class="flip-card-front">
-                <div class="icon-box"><i class="fas fa-bolt"></i></div>
-                <h3>AutoSplit</h3>
-                <span class="tech-tag">Deployed App</span>
-            </div>
-            <div class="flip-card-back">
-                <h3>AutoSplit</h3>
-                <p>Deployed Streamlit app that automatically splits multi-student PDFs (mark sheets, notices) into individual files and lets faculty send personalized documents to each student based on the students under their proctoring.</p>
-                <div class="stack"><span>Python</span><span>Streamlit</span></div>
-                <a href="https://autosplit.streamlit.app/" class="btn-link" target="_blank">Live App</a>
-            </div>
-        </div>
-    </div>
-
-</div>
-
-                </div>
-            </section>
-
-            <!-- certifications -->
-            <section id="certifications" class="section bg-dim">
-                <div class="container">
-                    <div class="section-header">
-                        <h2>Certifications</h2>
-                    </div>
-
-                    <!-- Added custom class 'cert-row' to handle 4-column layout -->
-                    <div class="projects-grid cert-row">
-                        
-                        <div class="flip-card">
-                            <div class="flip-card-inner">
-                                <div class="flip-card-front">
-                                    <div class="icon-box"><i class="fas fa-file-excel"></i></div>
-                                    <h3>Microsoft Office Specialist</h3>
-                                    <span class="tech-tag">Excel Associate 2019</span>
-                                </div>
-                                <div class="flip-card-back">
-                                    <h3>Microsoft office specialist excel associate</h3>
-                                    <p>Certification in Microsoft Office Specialist Excel Associate.</p>
-                                    <div class="stack"><span>Excel</span><span>Data Analysis</span></div>
-                                    <a href="https://www.credly.com/badges/8a645474-2b93-48dc-9cc7-fe0eaee3dc48/public_url" target="_blank" class="btn-link">View Certificate</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="flip-card">
-                            <div class="flip-card-inner">
-                                <div class="flip-card-front">
-                                    <div class="icon-box"><i class="fas fa-chart-line"></i></div>
-                                    <h3>Microsoft Power Platform</h3>
-                                    <span class="tech-tag">Fundamentals</span>
-                                </div>
-                                <div class="flip-card-back">
-                                    <h3>Microsoft Power Platform Fundamentals</h3>
-                                    <p>Certification in Microsoft Power Platform Fundamentals.</p>
-                                    <div class="stack"><span>Power BI</span><span>Power Apps</span></div>
-                                    <a href="https://www.credly.com/badges/9fd7b9c9-e2bf-44c6-9c3e-adda20dbdf13/public_url" class="btn-link" target="_blank">View Certificate</a>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- HR -->
-                        <div class="flip-card">
-                            <div class="flip-card-inner">
-                                <div class="flip-card-front">
-                                    <div class="icon-box"><i class="fas fa-code"></i></div>
-                                    <h3>Hackerrank Problem Solving</h3>
-                                    <span class="tech-tag">Problem Solving</span>
-                                </div>
-                                <div class="flip-card-back">
-                                    <h3>Hackerrank Problem Solving</h3>
-                                    <p>Certification in Hackerrank Problem Solving.</p>
-                                    <div class="stack"><span>Problem Solving</span><span>Algorithms</span></div>
-                                    <a href="https://www.hackerrank.com/certificates/iframe/a4a6a9f0c9e7" class="btn-link" target="_blank">View Certificate</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="flip-card">
-                            <div class="flip-card-inner">
-                                <div class="flip-card-front">
-                                    <div class="icon-box"><i class="fas fa-database"></i></div>
-                                    <h3>Hackerrank SQL</h3>
-                                    <span class="tech-tag">SQL</span>
-                                </div>
-                                <div class="flip-card-back">
-                                    <h3>Hackerrank SQL</h3>
-                                    <p>Certification in Hackerrank SQL.</p>
-                                    <div class="stack"><span>Oracle SQL</span><span>Database</span></div>
-                                    <a href="https://www.hackerrank.com/certificates/iframe/3641ccc83839" class="btn-link" target="_blank">View Certificate</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Oracle Academy -->
-                        <div class="flip-card">
-                            <div class="flip-card-inner">
-                                <div class="flip-card-front">
-                                    <div class="icon-box"><i class="fas fa-database"></i></div>
-                                    <h3>Oracle Academy</h3>
-                                    <span class="tech-tag">DB Foundations & Java</span>
-                                </div>
-                                <div class="flip-card-back">
-                                    <h3>Oracle Academy</h3>
-                                    <p>Certification in Database Foundations and Java.</p>
-                                    <div class="stack"><span>Database</span><span>Java</span></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Cisco NetAcad -->
-                        <div class="flip-card">
-                            <div class="flip-card-inner">
-                                <div class="flip-card-front">
-                                    <div class="icon-box"><i class="fas fa-microchip"></i></div>
-                                    <h3>Cisco NetAcad</h3>
-                                    <span class="tech-tag">C Essentials</span>
-                                </div>
-                                <div class="flip-card-back">
-                                    <h3>Cisco Networking Academy</h3>
-                                    <p>Certification in C Essentials.</p>
-                                    <div class="stack"><span>C</span><span>Programming</span></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Red Hat -->
-                        <div class="flip-card">
-                            <div class="flip-card-inner">
-                                <div class="flip-card-front">
-                                    <div class="icon-box"><i class="fab fa-redhat"></i></div>
-                                    <h3>Red Hat</h3>
-                                    <span class="tech-tag">RH124 / RH134</span>
-                                </div>
-                                <div class="flip-card-back">
-                                    <h3>Red Hat System Administration</h3>
-                                    <p>Certification in Red Hat System Administration I & II.</p>
-                                    <div class="stack"><span>Linux</span><span>Sysadmin</span></div>
-                                </div>
-                            </div>
-                        </div>
-
-                    
-                    </div>
-                </div>
-            </section>
-
-            <footer id="contact" class="section footer">
-                <div class="container">
-                    <div class="footer-split">
-                        <!-- Left Side -->
-                        <div class="footer-column">
-                            <h2>Coding Profiles</h2>
-                            <div class="social-links">
-                                <a href="https://leetcode.com/u/Pranav_Vedula/" target="_blank">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/LeetCode_logo_black.png"
-                                        alt="LeetCode"
-                                        class="icon leetcode">
-                                </a>
-                                <a href="https://www.codechef.com/users/ranav_vedula" target="_blank">
-                                    <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/codechef.svg"
-                                        alt="CodeChef"
-                                        class="icon leetcode"/>
-                                </a>
-                                <a href="https://www.hackerrank.com/vedulapranav" target="_blank">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/65/HackerRank_logo.png"
-                                        alt="HackerRank"
-                                        class="icon leetcode"/>
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- Right Side -->
-                        <div class="footer-column">
-                            <h2>Want to connect?</h2>
-                            <div class="social-links">
-                                <a href="tel:+91 8179344043"><i class="fas fa-phone"></i></a>
-                                <a href="mailto:vedulapranav@gmail.com"><i class="fas fa-envelope"></i></a>
-                                <a href="https://github.com/Pranavv-07"><i class="fab fa-github"></i></a>
-                                <a href="https://www.linkedin.com/in/pranav-vedula-469b55322/"><i class="fab fa-linkedin"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <p class="copyright">&copy;<span id="year"></span> Pranav Vedula. All rights reserved.</p>
-                </div>
-            </footer>
-
-        </main>
-
-        <!-- Link to external JS -->
-        <script src="script.js"></script>
-    </body>
-    </html>
+      </div>
+    </section>
+    <section id="experience" class="band container split">
+      <h2>Experience<span>.</span></h2>
+      <div class="job">
+        <p class="date">May – June 2026</p>
+        <h3>Full Stack Development Intern</h3>
+        <p class="company">Technical Hub Pvt Ltd</p>
+        <p>I built React interfaces and the REST APIs behind them using Node.js and Express. I modelled data in MongoDB and connected the front end to those services.</p>
+      </div>
+    </section>
+    <section id="skills" class="band contrast">
+      <div class="container">
+        <h2>Technical skills<span>.</span></h2>
+        <div class="skills"><div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><h3>Programming</h3><p>Python, Java, C++, C, JavaScript, TypeScript, SQL</p><p>Data structures, algorithms, complexity analysis and object-oriented design.</p></div>
+<div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg><h3>Web development</h3><p>React, HTML, CSS, Node.js, Express, Flask, FastAPI</p><p>REST APIs, role-based workflows and real-time updates over WebSockets.</p></div>
+<div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13a8 3.5 0 0 0 16 0v-13M4 12a8 3.5 0 0 0 16 0"/></svg><h3>AI &amp; data</h3><p>Groq, Gemini, Pydantic, NLTK, scikit-learn, Streamlit</p><p>Tool calling, natural language processing and model evaluation.</p></div>
+<div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m6 0h5"/></svg><h3>Databases &amp; tools</h3><p>SQLite, MySQL, MongoDB, Oracle, PL/SQL, JDBC</p><p>Git, Linux, Power BI, Excel, Power Automate and Java Swing.</p></div></div>
+        <p class="learning"><strong>Currently learning</strong> Retrieval-augmented generation (RAG), LangChain, Docker and cloud deployment as part of my full-stack AI training.</p>
+      </div>
+    </section>
+    <section id="about" class="band container split">
+      <h2>About me<span>.</span></h2>
+      <div class="bio">
+        <p>Several of my projects started with questions about campus routines. How do you seat an exam hall when a bench is broken? How do you split one PDF into a file for each student?</p>
+        <p>I used Java Swing for the seating planner and Python for AutoSplit. On team projects, I’ve handled full-stack development, from user interfaces to APIs and databases.</p>
+        <p>With PrintPilot, I’m exploring a related problem for print shops. When someone says “same order as last time,” what should the software look up, and what should the owner still confirm?</p>
+        <div class="coding"><span>Coding profiles</span><a class="text-link" href="https://leetcode.com/u/Pranav_Vedula/">LeetCode<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://www.hackerrank.com/profile/vedulapranav">HackerRank<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://www.codechef.com/users/ranav_vedula">CodeChef<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      </div>
+    </section>
+    <section class="band container split ruled" id="education">
+      <h2>Education<span>.</span></h2>
+      <div class="education">
+        <div><span class="date">2024 – 2028</span><h3>Aditya University</h3><p>B.Tech in Computer Science and Engineering, Surampalem</p><p>CGPA 7.63/10 · In progress</p></div>
+        <div><span class="date">2022 – 2024</span><h3>Aspire Junior College</h3><p>Intermediate, MPC · Aakash Institute, Hyderabad · 64.5%</p></div>
+        <div><span class="date">2012 – 2022</span><h3>Meridian School Madhapur</h3><p>Class 10 · CBSE, Hyderabad · 69.5%</p></div>
+      </div>
+    </section>
+    <section class="band contrast" id="certifications">
+      <div class="container">
+        <h2>Certifications &amp; training<span>.</span></h2>
+        <ul class="credentials"><li><div><a class="text-link" href="https://www.credly.com/badges/8a645474-2b93-48dc-9cc7-fe0eaee3dc48/public_url">Excel Associate 2019<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><small>Microsoft Office Specialist</small></div></li>
+<li><div><a class="text-link" href="https://www.credly.com/badges/9fd7b9c9-e2bf-44c6-9c3e-adda20dbdf13/public_url">Power Platform Fundamentals<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><small>Microsoft</small></div></li>
+<li><div><a class="text-link" href="https://www.hackerrank.com/certificates/iframe/a4a6a9f0c9e7">Problem Solving<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><small>HackerRank</small></div></li>
+<li><div><a class="text-link" href="https://www.hackerrank.com/certificates/iframe/3641ccc83839">SQL<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><small>HackerRank</small></div></li>
+<li><div><a class="text-link" href="https://www.credly.com/badges/658176aa-d9ec-47a9-aacc-0ed901d351aa/public_url">C Essentials 1<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><small>Cisco Networking Academy</small></div></li>
+<li><div><a class="text-link" href="https://www.credly.com/badges/4822c005-0286-4182-9f14-469de5ed973e/public_url">C Essentials 2<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><small>Cisco Networking Academy</small></div></li>
+<li><div><strong>Database Foundations &amp; Java</strong><small>Oracle Academy</small></div></li>
+<li><div><strong>System Administration I &amp; II</strong><small>Red Hat · RH124 / RH134</small></div></li>
+<li><div><strong>Python</strong><small>HackerRank</small></div></li></ul>
+      </div>
+    </section>
+  </main>
+  <footer id="contact" class="container">
+    <h2>Get in touch<span>.</span></h2>
+    <p>I’m looking for internships in software engineering, full-stack development and applied AI.</p>
+    <a class="address" href="mailto:vedulapranav@gmail.com">vedulapranav@gmail.com <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <div class="footer-links"><a class="text-link" href="https://github.com/Pranavv-07">GitHub<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://www.linkedin.com/in/pranavvedula/">LinkedIn<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="" href="tel:+918179344043">+91 81793 44043</a></div>
+    <div class="end"><span>© <span id="year">2026</span> Pranav Vedula</span><a class="text-link" href="#home">Back to top<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div>
+  </footer>
+  <dialog id="details" aria-labelledby="case-title">
+    <form method="dialog"><button aria-label="Close project" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></button></form>
+    <h2 id="case-title"></h2>
+    <div id="case-body"></div>
+  </dialog>
+</body>
+</html>
