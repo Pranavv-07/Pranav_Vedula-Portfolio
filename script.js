@@ -1,3 +1,9 @@
+// A shared skip-link URL should open the homepage with its normal keyboard order.
+if (window.location.hash === '#main') {
+  window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+  document.querySelector('#main').blur();
+}
+
 const menu = document.querySelector('#menu');
 const nav = document.querySelector('#navigation');
 const mobile = window.matchMedia('(max-width: 850px)');
